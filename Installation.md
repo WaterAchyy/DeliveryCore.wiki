@@ -14,7 +14,7 @@
 2. Download the latest `deliverycore-x.x.x.jar` file
 
 ### Option B: SpigotMC | Seçenek B: SpigotMC
-1. Visit [SpigotMC Page](https://www.spigotmc.org/resources/deliverycore)
+1. Visit [SpigotMC Page](https://www.spigotmc.org/resources/beta-deliverycore-professional-delivery-system-en-tr.131072/)
 2. Click "Download Now"
 
 ### Option C: Modrinth | Seçenek C: Modrinth
