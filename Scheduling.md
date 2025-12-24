@@ -234,4 +234,66 @@ schedule: "every 2 hours from 09:00 to 17:00"
 - `from` - Başlangıç saati
 - `to` - Bitiş saati
 
-### Yapıland
+### Yapılandırma Örneği
+
+```yaml
+deliveries:
+  gunluk-ciftlik:
+    name: "Günlük Çiftlik Etkinliği"
+    schedule: "every day at 18:00"
+    duration: "2h"
+    category: "farm"
+    winners: 3
+    
+  haftasonu-ozel:
+    name: "Hafta Sonu Özel"
+    schedule: "every saturday, sunday at 15:00"
+    duration: "3h"
+    category: "rare"
+    winners: 5
+    
+  saatlik-hizli:
+    name: "Hızlı Teslimat"
+    schedule: "every hour from 10:00 to 22:00"
+    duration: "30m"
+    category: "block"
+    winners: 1
+```
+
+### Saat Dilimi Desteği
+
+Tüm zamanlamalar `config.yml` dosyasında yapılandırılan saat dilimini kullanır:
+
+```yaml
+general:
+  timezone: "Europe/Istanbul"
+```
+
+Yaygın saat dilimleri:
+- `Europe/Istanbul` - Türkiye
+- `Europe/London` - İngiltere
+- `America/New_York` - Doğu ABD
+- `America/Los_Angeles` - Batı ABD
+
+### Manuel Geçersiz Kılma
+
+Yöneticiler zamanlamadan bağımsız olarak etkinlikleri manuel başlatabilir:
+
+```bash
+/dc start gunluk-ciftlik
+/dc start gunluk-ciftlik 1h30m
+/dc start gunluk-ciftlik 1h30m 5
+```
+
+### Sorun Giderme
+
+**Zamanlama çalışmıyor:**
+- Saat dilimi yapılandırmasını kontrol edin
+- Zamanlama sözdizimini doğrulayın
+- Değişikliklerden sonra `/dc reload` kullanın
+- Ayrıştırma hataları için konsolu kontrol edin
+
+**Etkinlikler yanlış saatte başlıyor:**
+- Sunucu saat dilimini doğrulayın
+- Sistem saatini kontrol edin
+- config.yml'deki saat dilimini onaylayın
